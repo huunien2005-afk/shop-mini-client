@@ -1,26 +1,24 @@
-import type { Product } from "../data/products";
 
+import type { Product } from "../data/products";
+import { formatPrice } from "../utils/format";
 type Props = {
   product: Product;
 };
 
-export default function ProductCard({ product }: Props) {
-  const isOutOfStock = product.stock === 0;
+const FALLBACK_IMAGE = "https://placehold.co/600x400?text=ShopMini";
 
+export default function ProductCard({ product }: Props) {
+  const outOfStock = product.stock === 0;
   return (
     <div className="product-card">
       <img src={product.image} alt={product.name} />
       <div className="product-body">
-        <div className="product-meta">
-          <span className="product-category">{product.category}</span>
-          {isOutOfStock && <span className="out-of-stock">Hết hàng</span>}
-        </div>
+        <span className="product-category">{product.category}</span>
         <h3>{product.name}</h3>
-        <p className="product-price">
-          {product.price.toLocaleString("vi-VN")} đ
-        </p>
-        <button className="btn" disabled={isOutOfStock}>
-          {isOutOfStock ? "Hết hàng" : "Thêm vào giỏ"}
+        <p className="product-price">{formatPrice(product.price)}</p>
+        {outOfStock && <span className="badge-out">Hết hàng</span>}
+        <button className="btn" disabled={outOfStock}>
+          Thêm vào giỏ
         </button>
       </div>
     </div>
